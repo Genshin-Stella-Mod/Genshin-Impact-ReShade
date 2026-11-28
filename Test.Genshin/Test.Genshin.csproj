@@ -19,6 +19,7 @@
 		<Title>Genshin Impact Test</Title>
 		<FileDescription>Genshin Impact Stella Test Application</FileDescription>
 		<Copyright>© 2022–2026 Sefinek. Licensed under MIT.</Copyright>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<Authors>Sefinek</Authors>
 		<NeutralLanguage>en-US</NeutralLanguage>
 

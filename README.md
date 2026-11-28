@@ -65,4 +65,10 @@ Don't wait, download it now! Take your gameplay to the next level. Immerse yours
 </div>
 
 ## 🔖 〢 License
-[Attribution-NonCommercial-ShareAlike 4.0 International](LICENSE.txt)
+The components of this project are licensed separately. The full terms are in [LICENSE.txt](LICENSE.txt) ([Polish version](LICENSE_PL.txt)).
+
+| Component | License |
+|---|---|
+| Stella Mod Launcher, Genshin Stella Mod, Stella.Utils, Stella.StartupBeacon | Proprietary (EULA) |
+| Stella.Prepare | CC BY-NC-SA 4.0 |
+| Stella.Configuration, Stella.Welcome, Stella.DeviceIdentifier, Test.Genshin | MIT |
