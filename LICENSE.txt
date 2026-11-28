@@ -27,7 +27,7 @@ Copyright (c) 2022–2026 Sefinek
 
 By installing, copying, downloading, or using the Software, the User
 acknowledges that they have read this agreement, understand its
-provisions, and agree to abide by them. If the User does not agree —
+provisions, and agree to abide by them. If the User does not agree -
 they may not install or use the Software.
 
 =============================================================
@@ -117,7 +117,7 @@ suggest affiliation, endorsement, or cooperation with the Author,
 without prior written consent.
 
 =============================================================
-§9. PROPRIETARY COMPONENTS — TERMS OF USE
+§9. PROPRIETARY COMPONENTS - TERMS OF USE
 =============================================================
 
 The following components are subject to the EULA (End User License Agreement):
@@ -276,8 +276,8 @@ licenses.
      Considerations for the public: By using one of our public licenses, a
      licensor grants the public permission to use the licensed material under
      specified terms and conditions. If the licensor's permission is not
-     necessary for any reason — for example, because of any applicable exception
-     or limitation to copyright — then that use is not regulated by the license.
+     necessary for any reason - for example, because of any applicable exception
+     or limitation to copyright - then that use is not regulated by the license.
      Our licenses grant only permissions under copyright and certain other
      rights that a licensor has authority to grant. Use of the licensed material
      may still be restricted for other reasons, including because others have
