@@ -6,7 +6,6 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Stella.Builder/Stella.Build.csproj" />
   <Project Path="Stella.Configuration/3. Configuration.csproj" />
   <Project Path="Stella.Core/2. Genshin Stella Mod.csproj" />
   <Project Path="Stella.DeviceIdentifier/6. Device Identifier.csproj" />
