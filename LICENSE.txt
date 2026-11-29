@@ -3,7 +3,7 @@ END USER LICENSE AGREEMENT (EULA)
 GENSHIN STELLA MOD
 =============================================================
 
-• Last modified: December 23, 2025
+• Last modified: November 29, 2026
 • Original language: Polish (translated versions are for informational purposes only)
 
 Copyright (c) 2022–2026 Sefinek
@@ -154,6 +154,11 @@ By installing or using these components, you agree to the following terms:
 §10. ANTI-TAMPERING / NO CIRCUMVENTION OF PROTECTION
 =============================================================
 
+This section applies only to the proprietary components listed in §9 and
+to the paid version protections described in §12. Nothing in this agreement
+limits any rights granted under the MIT, CC BY-NC-SA 4.0, or third-party
+licenses.
+
 It is prohibited to perform any actions intended to bypass, remove,
 alter, deactivate, or interfere with technical protections implemented
 in the Software, except where expressly allowed under mandatory law.
@@ -179,8 +184,9 @@ if it has been modified, integrated with third-party software, or run
 in an environment that alters its code, structure, or configuration.
 
 Any modifications, cracks, patches, or other forms of interference may
-lead to malfunction of the Software and constitute a violation of this
-license.
+lead to malfunction of the Software. They constitute a violation of this
+license if they concern the proprietary components listed in §9 or the paid
+version protections described in §12.
 
 =============================================================
 §12. CLAUSE ON SEPARATION OF FREE AND PAID VERSIONS
