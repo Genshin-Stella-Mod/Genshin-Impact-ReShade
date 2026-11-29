@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Reflection;
 using NLog;
 using StellaConfiguration.Forms;
@@ -10,46 +9,18 @@ namespace StellaConfiguration;
 internal static class Program
 {
 	private static readonly string AppName = Assembly.GetExecutingAssembly().GetName().Name!;
-	private static readonly string AppData = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Genshin Stella Mod");
-	private static readonly IniFile Settings = new(Path.Combine(AppData, "settings.ini"));
+	private static readonly IniFile Settings = new(AppPaths.SettingsIni);
 
 	internal static Logger Logger = null!;
 
 	[STAThread]
 	private static void Main()
 	{
-		// Ensure the settings/log directory exists before anything tries to read or write into it
-		if (!Directory.Exists(AppData)) Directory.CreateDirectory(AppData);
-
 		LogManagerHelper.Initialize(Path.Combine(Window.AppPath, "NLog.config"), AppName, Window.AppVersion);
 		Logger = LogManagerHelper.GetLogger();
 
 		// Set the correct language
-		string currentLang = Settings.ReadString("Language", "UI");
-		Logger.Info($"Loaded language from settings: {currentLang}");
-		(currentLang, string? systemCulture) = LanguageResolver.Resolve(currentLang);
-		if (systemCulture != null)
-		{
-			Logger.Info($"System language detected: {systemCulture}. Using: {currentLang}");
-			Settings.WriteString("Language", "UI", currentLang);
-		}
-		else
-		{
-			Logger.Info($"Using supported language: {currentLang}");
-		}
-
-		try
-		{
-			CultureInfo culture = new(currentLang);
-			CultureInfo.DefaultThreadCurrentCulture = CultureInfo.DefaultThreadCurrentUICulture = culture;
-			Logger.Info($"Application culture set to: {culture.Name}");
-		}
-		catch (CultureNotFoundException)
-		{
-			Logger.Error($"CultureNotFoundException! Invalid language detected: {currentLang}; Falling back to English...");
-			CultureInfo fallback = new("en");
-			CultureInfo.DefaultThreadCurrentCulture = CultureInfo.DefaultThreadCurrentUICulture = fallback;
-		}
+		AppCulture.Apply(Settings, Logger);
 
 		// Init
 		ApplicationConfiguration.Initialize();

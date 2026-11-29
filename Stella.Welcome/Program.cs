@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Reflection;
 using InfoBeforeStart.Forms;
 using InfoBeforeStart.Properties;
@@ -15,8 +14,7 @@ internal static class Program
 	private static readonly string? AppPath = AppDomain.CurrentDomain.BaseDirectory;
 
 	// Other
-	private static readonly string AppData = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Genshin Stella Mod");
-	private static readonly IniFile Settings = new(Path.Combine(AppData, "settings.ini"));
+	private static readonly IniFile Settings = new(AppPaths.SettingsIni);
 
 	// Logger
 	private static Logger _logger = null!;
@@ -24,39 +22,12 @@ internal static class Program
 	[STAThread]
 	private static void Main()
 	{
-		// Ensure the settings/log directory exists before anything tries to read or write into it
-		if (!Directory.Exists(AppData)) Directory.CreateDirectory(AppData);
-
 		// Prepare NLog
 		LogManagerHelper.Initialize(Path.Combine(AppPath!, "NLog.config"), AppName, AppVersion);
 		_logger = LogManagerHelper.GetLogger();
 
 		// Set the correct language
-		string currentLang = Settings.ReadString("Language", "UI");
-		_logger.Info($"Loaded language from settings: {currentLang}");
-		(currentLang, string? systemCulture) = LanguageResolver.Resolve(currentLang);
-		if (systemCulture != null)
-		{
-			_logger.Info($"System language detected: {systemCulture}. Using: {currentLang}");
-			Settings.WriteString("Language", "UI", currentLang);
-		}
-		else
-		{
-			_logger.Info($"Using supported language: {currentLang}");
-		}
-
-		try
-		{
-			CultureInfo culture = new(currentLang);
-			CultureInfo.DefaultThreadCurrentCulture = CultureInfo.DefaultThreadCurrentUICulture = culture;
-			_logger.Info($"Application culture set to: {culture.Name}");
-		}
-		catch (CultureNotFoundException)
-		{
-			_logger.Error($"CultureNotFoundException! Invalid language detected: {currentLang}; Falling back to English...");
-			CultureInfo fallback = new("en");
-			CultureInfo.DefaultThreadCurrentCulture = CultureInfo.DefaultThreadCurrentUICulture = fallback;
-		}
+		AppCulture.Apply(Settings, _logger);
 
 		ApplicationConfiguration.Initialize();
 		Application.ThreadException += (_, e) => _logger.Error(e.Exception);
