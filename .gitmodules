@@ -32,8 +32,3 @@
 	path = Stella.Builder
 	url = git@github.com:Genshin-Stella-Mod/Stella.Builder.git
 	branch = main
-
-[submodule "Stella.Setup"]
-	path = Stella.Setup
-	url = git@github.com:Genshin-Stella-Mod/Stella.Setup.git
-	branch = main
