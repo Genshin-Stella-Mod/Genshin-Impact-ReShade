@@ -3,7 +3,7 @@ UMOWA LICENCYJNA UŻYTKOWNIKA KOŃCOWEGO (EULA)
 GENSHIN STELLA MOD
 =============================================================
 
-• Data ostatniej modyfikacji dokumentu: 23 grudnia 2025 r.
+• Data ostatniej modyfikacji dokumentu: 29 listopada 2026 r.
 • Oryginalny język: polski (tłumaczenia mają charakter wyłącznie informacyjny)
 
 Copyright (c) 2022–2026 Sefinek
@@ -156,6 +156,11 @@ Instalując lub używając tych komponentów, zgadzasz się na następujące war
 §10. ZAKAZ OBEJŚCIA ZABEZPIECZEŃ
 =============================================================
 
+Niniejszy paragraf dotyczy wyłącznie komponentów własnościowych wymienionych
+w §9 oraz zabezpieczeń wersji płatnej opisanych w §12. Żadne postanowienie
+niniejszej umowy nie ogranicza praw przyznanych na podstawie licencji MIT,
+CC BY-NC-SA 4.0 ani licencji osób trzecich.
+
 Zabronione jest podejmowanie jakichkolwiek działań mających na celu obejście,
 usunięcie, modyfikację, dezaktywację lub zakłócenie działania zabezpieczeń
 technicznych zastosowanych w Oprogramowaniu, z wyjątkiem przypadków wyraźnie
@@ -183,8 +188,9 @@ gdy zostało ono zmodyfikowane, zintegrowane z oprogramowaniem osób trzecich
 lub uruchomione w środowisku zmieniającym jego kod, strukturę lub konfigurację.
 
 Wszelkie modyfikacje, cracki, patche lub inne formy ingerencji mogą prowadzić
-do nieprawidłowego działania Oprogramowania oraz stanowią naruszenie warunków
-niniejszej licencji.
+do nieprawidłowego działania Oprogramowania. Stanowią one naruszenie warunków
+niniejszej licencji, jeżeli dotyczą komponentów własnościowych wymienionych
+w §9 lub zabezpieczeń wersji płatnej opisanych w §12.
 
 
 =============================================================
