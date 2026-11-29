@@ -1,8 +1,10 @@
+using System.Diagnostics;
 using System.Reflection;
 using CliWrap;
 using CliWrap.Buffered;
 using StellaConfiguration.Properties;
 using StellaConfiguration.Scripts;
+using StellaUtils;
 
 namespace StellaConfiguration.Forms;
 
@@ -11,10 +13,8 @@ internal partial class Window : Form
 	internal static readonly string? AppName = Assembly.GetExecutingAssembly().GetName().Name;
 	internal static readonly string AppVersion = Assembly.GetExecutingAssembly().GetName().Version!.ToString();
 	internal static readonly string AppPath = AppDomain.CurrentDomain.BaseDirectory;
-	private static readonly string AppData = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Genshin Stella Mod");
 
 	private static readonly string Terminal = Path.Combine(AppPath, "data", "dependencies", "windows-terminal", "wt.exe");
-	private static readonly string PrepareCfgPath = Path.Combine(AppData, "prepare-stella.ini");
 	private static IniFile _prepareIni = null!;
 
 	private static int _downloadOrUpdateShaders;
@@ -24,7 +24,7 @@ internal partial class Window : Form
 	internal Window()
 	{
 		InitializeComponent();
-		_prepareIni = new IniFile(PrepareCfgPath);
+		_prepareIni = new IniFile(AppPaths.PrepareIni);
 	}
 
 	private void Main_Load(object sender, EventArgs e)
@@ -100,7 +100,7 @@ internal partial class Window : Form
 		SaveIniData();
 
 		string prepareStellaExe = Path.Combine(AppPath, "Prepare Stella Mod.exe");
-		string[] requiredFiles = [prepareStellaExe, Terminal];
+		string[] requiredFiles = AppEnvironment.IsPackaged ? [prepareStellaExe] : [prepareStellaExe, Terminal];
 		foreach (string file in requiredFiles)
 		{
 			if (!File.Exists(file))
@@ -111,9 +111,13 @@ internal partial class Window : Form
 			}
 		}
 
-		await Cli.Wrap(Terminal)
-			.WithArguments(prepareStellaExe)
-			.ExecuteBufferedAsync();
+		// Windows Terminal runs outside the package and cannot start package files.
+		if (AppEnvironment.IsPackaged)
+			Process.Start(new ProcessStartInfo(prepareStellaExe) { UseShellExecute = false, WorkingDirectory = AppPath })?.Dispose();
+		else
+			await Cli.Wrap(Terminal)
+				.WithArguments(prepareStellaExe)
+				.ExecuteBufferedAsync();
 
 		Application.Exit();
 	}
