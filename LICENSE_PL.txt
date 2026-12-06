@@ -118,6 +118,12 @@ Użytkownik nie jest uprawniony do używania tych elementów w sposób, który
 mógłby sugerować powiązanie, aprobatę lub współpracę z Autorem, bez jego
 uprzedniej pisemnej zgody.
 
+Oprogramowanie zawiera komponenty innych autorów, takie jak biblioteki, środowisko
+uruchomieniowe .NET, ReShade, Genshin FPS Unlocker i Windows Terminal. Każdy z nich
+podlega własnej licencji. Są one wymienione w pliku THIRD-PARTY-NOTICES.txt, a ich
+licencje znajdują się w folderze „licenses” w katalogu instalacji. Żadne postanowienie
+niniejszej umowy nie ogranicza praw, które te licencje Ci przyznają.
+
 =============================================================
 §9. KOMPONENTY WŁASNOŚCIOWE - WARUNKI UŻYTKOWANIA
 =============================================================

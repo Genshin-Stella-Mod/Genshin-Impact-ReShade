@@ -116,6 +116,12 @@ The User is not permitted to use these elements in any way that could
 suggest affiliation, endorsement, or cooperation with the Author,
 without prior written consent.
 
+The Software includes components of other authors, such as libraries, the .NET
+runtime, ReShade, Genshin FPS Unlocker and Windows Terminal. Each of them is
+covered by its own license. They are listed in THIRD-PARTY-NOTICES.txt, with
+their licenses in the "licenses" folder, in the installation directory. Nothing
+in this agreement limits the rights those licenses give you.
+
 =============================================================
 §9. PROPRIETARY COMPONENTS - TERMS OF USE
 =============================================================
