@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Reflection;
 using CliWrap;
@@ -113,7 +114,18 @@ internal partial class Window : Form
 
 		// Windows Terminal runs outside the package and cannot start package files.
 		if (AppEnvironment.IsPackaged)
-			Process.Start(new ProcessStartInfo(prepareStellaExe) { UseShellExecute = false, WorkingDirectory = AppPath })?.Dispose();
+		{
+			try
+			{
+				Process.Start(new ProcessStartInfo(prepareStellaExe) { UseShellExecute = true, Verb = "runas", WorkingDirectory = AppPath })?.Dispose();
+			}
+			catch (Win32Exception ex)
+			{
+				Program.Logger.Error(ex, "Cannot start Prepare Stella Mod as administrator");
+				MessageBox.Show(ex.Message, AppName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+				return;
+			}
+		}
 		else
 			await Cli.Wrap(Terminal)
 				.WithArguments(prepareStellaExe)
