@@ -1,11 +1,12 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<OutputType>WinExe</OutputType>
-		<TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+		<TargetFramework>net10.0-windows</TargetFramework>
 		<RuntimeIdentifier>win-x64</RuntimeIdentifier>
 		<UseWindowsForms>true</UseWindowsForms>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 
 		<AssemblyName>Welcome App</AssemblyName>
 		<RootNamespace>InfoBeforeStart</RootNamespace>
@@ -17,10 +18,8 @@
 
 		<Company>Sefinek</Company>
 		<Product>Stella Mod Information</Product>
-		<Title>Welcome App</Title>
-		<FileDescription>Welcome and information window before starting Genshin Stella Mod.</FileDescription>
+		<Description>Welcome and information window before starting Genshin Stella Mod.</Description>
 		<Copyright>© 2022–2026 Sefinek. Licensed under MIT.</Copyright>
-		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<Authors>Sefinek</Authors>
 		<NeutralLanguage>en-US</NeutralLanguage>
 
@@ -32,23 +31,20 @@
 		<RepositoryUrl>https://github.com/Genshin-Stella-Mod/Genshin-Impact-ReShade</RepositoryUrl>
 		<RepositoryType>git</RepositoryType>
 		<PackageTags>Genshin;Stella;Mod;Info;Welcome</PackageTags>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 
 		<PlatformTarget>x64</PlatformTarget>
-		<SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
-		<Prefer32Bit>false</Prefer32Bit>
-
 		<BaseOutputPath>..\Build\</BaseOutputPath>
 		<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
 		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-
-		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 	</PropertyGroup>
 
-	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-	  <DebugType>portable</DebugType>
+	<PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+		<DebugType>portable</DebugType>
 	</PropertyGroup>
-	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-	  <DebugType>embedded</DebugType>
+
+	<PropertyGroup Condition="'$(Configuration)' == 'Release'">
+		<DebugType>embedded</DebugType>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -64,18 +60,10 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<None Update="data\sounds\meows\1.mp3">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</None>
-		<None Update="data\sounds\meows\2.mp3">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</None>
-		<None Update="data\sounds\meows\3.mp3">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</None>
-		<None Update="data\sounds\meows\4.mp3">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</None>
+		<None Update="data\sounds\meows\1.mp3" CopyToOutputDirectory="PreserveNewest" />
+		<None Update="data\sounds\meows\2.mp3" CopyToOutputDirectory="PreserveNewest" />
+		<None Update="data\sounds\meows\3.mp3" CopyToOutputDirectory="PreserveNewest" />
+		<None Update="data\sounds\meows\4.mp3" CopyToOutputDirectory="PreserveNewest" />
 	</ItemGroup>
 
 	<ItemGroup>
