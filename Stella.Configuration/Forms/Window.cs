@@ -128,7 +128,7 @@ internal partial class Window : Form
 		}
 		else
 			await Cli.Wrap(Terminal)
-				.WithArguments(prepareStellaExe)
+				.WithArguments([prepareStellaExe])
 				.ExecuteBufferedAsync();
 
 		Application.Exit();

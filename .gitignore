@@ -4,7 +4,6 @@
 *.bin
 *.user
 *.csproj.user
-*.snk
 shelf
 httpRequests
 workspace.xml
