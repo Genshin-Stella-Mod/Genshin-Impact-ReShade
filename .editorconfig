@@ -170,6 +170,7 @@ dotnet_naming_rule.public_fields_rule.style = lower_camel_case_underscore_tolera
 dotnet_naming_rule.public_fields_rule.symbols = public_fields_symbols
 
 # ReSharper properties
+resharper_align_multiline_binary_expressions_chain = false
 resharper_blank_lines_after_using_list = 1
 resharper_blank_lines_around_auto_property = 0
 resharper_blank_lines_around_field = 0
@@ -211,3 +212,4 @@ resharper_redundant_base_qualifier_highlighting = warning
 resharper_suggest_var_or_type_built_in_types_highlighting = hint
 resharper_suggest_var_or_type_elsewhere_highlighting = hint
 resharper_suggest_var_or_type_simple_types_highlighting = hint
+resharper_unused_parameter_in_partial_method_highlighting = none
