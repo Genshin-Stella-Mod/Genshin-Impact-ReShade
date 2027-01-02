@@ -4,7 +4,7 @@ root = true
 # Default settings
 [*]
 charset = utf-8
-end_of_line = crlf
+end_of_line = lf
 indent_style = tab
 indent_size = 4
 tab_width = 4
@@ -25,12 +25,16 @@ resharper_xmldoc_blank_line_after_pi = false
 resharper_xmldoc_wrap_lines = false
 
 # Files indented with spaces
-[*.{iss,json,md,slnx,yaml,yml}]
+[*.{iss,md,slnx,yaml,yml}]
 indent_style = space
 indent_size = 2
 
-# Project and resource files keep the indentation they already have
-[*.{csproj,props,resx,targets}]
+[*.py]
+indent_style = space
+indent_size = 4
+
+# Files that keep the indentation they already have
+[*.{c,cpp,csproj,css,ejs,h,html,ino,java,json,kt,kts,props,resx,scss,sh,svg,targets,toml,ts,webmanifest,xml}]
 indent_style = unset
 indent_size = unset
 tab_width = unset
@@ -39,9 +43,9 @@ tab_width = unset
 [*.md]
 trim_trailing_whitespace = false
 
-# Shell
-[*.sh]
-end_of_line = lf
+# Windows batch files
+[*.{bat,cmd}]
+end_of_line = crlf
 
 # C# file rules
 [*.cs]
@@ -207,9 +211,16 @@ resharper_arrange_type_modifiers_highlighting = hint
 resharper_async_void_method_highlighting = none
 resharper_built_in_type_reference_style_for_member_access_highlighting = hint
 resharper_built_in_type_reference_style_highlighting = hint
+resharper_check_namespace_highlighting = none
 resharper_localizable_element_highlighting = none
 resharper_redundant_base_qualifier_highlighting = warning
 resharper_suggest_var_or_type_built_in_types_highlighting = hint
 resharper_suggest_var_or_type_elsewhere_highlighting = hint
 resharper_suggest_var_or_type_simple_types_highlighting = hint
 resharper_unused_parameter_in_partial_method_highlighting = none
+
+[ViewModels/*.cs]
+dotnet_diagnostic.CA1822.severity = suggestion
+
+[Views/*.cs]
+dotnet_diagnostic.CA1001.severity = suggestion
